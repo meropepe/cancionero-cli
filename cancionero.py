@@ -77,7 +77,37 @@ def agregar_cancion(canciones):
     guardar_canciones(canciones)
     print(f"Canción '{titulo}' guardada correctamente.")
 
+def eliminar_cancion(canciones):
+    print("\n--- ELIMINAR CANCIÓN ---")
+    if not canciones:
+        print("No hay canciones registradas para eliminar.")
+        return
 
+    listar_canciones(canciones)
+
+    try:
+        indice = int(input("\nNúmero de la canción a eliminar (0 para cancelar): "))
+    except ValueError:
+        print("Ingresa un número válido.")
+        return
+
+    if indice == 0:
+        print("Operación cancelada.")
+        return
+
+    if 1 <= indice <= len(canciones):
+        cancion = canciones[indice - 1]
+        confirmar = input(f"¿Seguro que quieres eliminar '{cancion['titulo']}'? (s/n): ").strip().casefold()
+        if confirmar == "s":
+            eliminada = canciones.pop(indice - 1)
+            guardar_canciones(canciones)
+            print(f"Canción '{eliminada['titulo']}' eliminada correctamente.")
+        else:
+            print("Eliminación cancelada.")
+    else:
+        print("Número fuera de rango.")
+
+        
 def menu():
     canciones = cargar_canciones()
     opcion = 0
