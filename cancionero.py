@@ -16,6 +16,45 @@ def guardar_canciones(canciones):
         json.dump(canciones, f, ensure_ascii=False, indent=2)
 
 
+def listar_canciones(canciones):
+    if not canciones:
+        print("No hay canciones registradas todavía.")
+    return
+    print("\n--- LISTA DE CANCIONES ---")
+    for i, c in enumerate(canciones, start=1):
+        tono = f" | Tono: {c['tono']}" if c.get("tono") else ""
+        print(f"{i}. {c['titulo']} - {c['artista']}{tono}")
+
+
+def buscar_cancion(canciones):
+    print("\n--- BUSCAR CANCIÓN ---")
+    if not canciones:
+        print("No hay canciones registradas para buscar.")
+        return
+
+    termino = input("Buscar por título o artista: ").strip().casefold()
+    if not termino:
+        print("Ingresa un texto para buscar.")
+        return
+
+    resultados = [
+        c for c in canciones
+        if termino in c["titulo"].casefold() or termino in c["artista"].casefold()
+    ]
+
+    if not resultados:
+        print("No se encontraron coincidencias.")
+        return
+
+    print(f"\nSe encontraron {len(resultados)} coincidencia(s):")
+    for i, c in enumerate(resultados, start=1):
+        print(f"\n[{i}] {c['titulo']} - {c['artista']}")
+        if c.get("tono"):
+            print(f"    Tono/Acordes: {c['tono']}")
+        if c.get("letra"):
+            print(f"    Letra/Notas: {c['letra']}")
+
+
 def agregar_cancion(canciones):
     print("\n--- AGREGAR CANCIÓN ---")
     titulo = input("Título: ").strip()
@@ -43,13 +82,14 @@ def menu():
     canciones = cargar_canciones()
     opcion = 0
 
-    while opcion != 5:
+    while opcion != 6:
         print("\n=== CANCIONERO DIGITAL ===")
         print("1. Listar canciones")
-        print("2. Agregar canción")
-        print("3. Modificar canción")
-        print("4. Eliminar canción")
-        print("5. Salir")
+        print("2. Buscar canción")
+        print("3. Agregar canción")
+        print("4. Modificar canción")
+        print("5. Eliminar canción")
+        print("6. Salir")
 
         try:
             opcion = int(input("Seleccione una opción: "))
@@ -58,15 +98,17 @@ def menu():
             continue
 
         if opcion == 1:
-            print("listaremos las canciones en la segunda parte :D")
+            listar_canciones(canciones)
         elif opcion == 2:
-            agregar_cancion(canciones)
+            buscar_cancion(canciones)
         elif opcion == 3:
-            print("modificaremos una cancion mas adelante")
+            agregar_cancion(canciones)
         elif opcion == 4:
-            print("eliminaremos una cancion en la segunda parte")
+            print("modificaremos una cancion mas adelante")
         elif opcion == 5:
-            print("saliendo")
+            print("eliminaremos una cancion mas adelante")
+        elif opcion == 6:
+            print("Saliendo...")
         else:
             print("Opción no válida")
 
