@@ -23,10 +23,10 @@ Aplicación de consola desarrollada en **Python** para organizar letras, tonos y
 * **Librerías externas:** Ninguna (cero dependencias de terceros para mantener el entorno portable).
 
 ### Funcionalidades Planificadas
-- [ ] **Módulo Base:** Inicialización de `canciones.json` y menú principal en consola.
-- [ ] **Agregar Canción:** Registro de título, ritmo/estilo, tonalidad y letra/acordes.
-- [ ] **Listar Catálogo:** Visualización ordenada de canciones registradas.
-- [ ] **Buscador / Filtro:** Búsqueda insensible a mayúsculas por título o estilo musical.
+- [x] **Módulo Base:** Inicialización de `canciones.json` y menú principal en consola.
+- [x] **Agregar Canción:** Registro de título, ritmo/estilo, tonalidad y letra/acordes.
+- [x] **Listar Catálogo:** Visualización ordenada de canciones registradas.
+- [x] **Buscador / Filtro:** Búsqueda insensible a mayúsculas por título o estilo musical.
 - [ ] **Eliminar Canción:** Borrado por identificador o coincidencia exacta.
 
 ---
@@ -37,9 +37,9 @@ Cada funcionalidad se desarrollará siguiendo este flujo estricto para practicar
 
 | Fase | Acción en el Proyecto | Comandos Git a Aplicar |
 | :--- | :--- | :--- |
-| **1. Inicialización** | Crear estructura base (`cancionero.py`, `README.md`) | `git add`, `git commit`, `git log` |x
-| **2. Corrección rápida** | Ajustar un detalle o mensaje en el último commit | `git add`, `git commit --amend` |x
-| **3. Desarrollo modular** | Crear ramas por función (`feat/agregar`, `feat/buscar`, `feat/eliminar`) | `git switch -c`, `git branch` |X
+| **1. Inicialización** | Crear estructura base (`cancionero.py`, `README.md`) | `git add`, `git commit`, `git log` |
+| **2. Corrección rápida** | Ajustar un detalle o mensaje en el último commit | `git add`, `git commit --amend` |
+| **3. Desarrollo modular** | Crear ramas por función (`feat/agregar`, `feat/buscar`, `feat/eliminar`) | `git switch -c`, `git branch` |
 | **4. Integración** | Unir cada rama terminada hacia `main` y limpiar ramas viejas | `git switch main`, `git merge`, `git branch -d` |
 | **5. Limpieza** | Eliminar archivos temporales o de prueba del repositorio | `git rm`, `git commit` |
 

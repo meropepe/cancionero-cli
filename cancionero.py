@@ -19,7 +19,7 @@ def guardar_canciones(canciones):
 def listar_canciones(canciones):
     if not canciones:
         print("No hay canciones registradas todavía.")
-    return
+        return
     print("\n--- LISTA DE CANCIONES ---")
     for i, c in enumerate(canciones, start=1):
         tono = f" | Tono: {c['tono']}" if c.get("tono") else ""
