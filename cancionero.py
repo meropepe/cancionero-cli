@@ -107,19 +107,18 @@ def eliminar_cancion(canciones):
     else:
         print("Número fuera de rango.")
 
-        
+
 def menu():
     canciones = cargar_canciones()
     opcion = 0
 
-    while opcion != 6:
+    while opcion != 5:
         print("\n=== CANCIONERO DIGITAL ===")
         print("1. Listar canciones")
         print("2. Buscar canción")
         print("3. Agregar canción")
-        print("4. Modificar canción")
-        print("5. Eliminar canción")
-        print("6. Salir")
+        print("4. Eliminar canción")
+        print("5. Salir")
 
         try:
             opcion = int(input("Seleccione una opción: "))
@@ -134,11 +133,9 @@ def menu():
         elif opcion == 3:
             agregar_cancion(canciones)
         elif opcion == 4:
-            print("modificaremos una cancion mas adelante")
+            eliminar_cancion(canciones)
         elif opcion == 5:
-            print("eliminaremos una cancion mas adelante")
-        elif opcion == 6:
-            print("Saliendo...")
+            print("saliendo")
         else:
             print("Opción no válida")
 
