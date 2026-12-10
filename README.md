@@ -27,7 +27,7 @@ Aplicación de consola desarrollada en **Python** para organizar letras, tonos y
 - [x] **Agregar Canción:** Registro de título, ritmo/estilo, tonalidad y letra/acordes.
 - [x] **Listar Catálogo:** Visualización ordenada de canciones registradas.
 - [x] **Buscador / Filtro:** Búsqueda insensible a mayúsculas por título o estilo musical.
-- [ ] **Eliminar Canción:** Borrado por identificador o coincidencia exacta.
+- [x] **Eliminar Canción:** Borrado por identificador o coincidencia exacta.
 
 ---
 
