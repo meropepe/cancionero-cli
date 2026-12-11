@@ -135,7 +135,7 @@ def menu():
         elif opcion == 4:
             eliminar_cancion(canciones)
         elif opcion == 5:
-            print("saliendo")
+            print("saliendo del cancionero...")
         else:
             print("Opción no válida")
 
