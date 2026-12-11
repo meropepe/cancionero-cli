@@ -16,7 +16,7 @@ Aplicación de consola en **Python** (`cancionero.py`) convertida en tu laborato
 - **Base del proyecto:** `cancionero-cli` (`v1.0.0` completada ✅)
 - **Temario activo:** Sección `Git stash` y `Git rebase`
   - [x] **Misión 1** *(Clases 38–39)* — Trabajo a medias + `list`, `pop` y `apply`
-  - [ ] **Misión 2** *(Clase 40)* — `stash`: Auto-merge y Conflictos
+  - [x] **Misión 2** *(Clase 40)* — `stash`: Auto-merge y Conflictos
   - [ ] **Misión 3** *(Clase 41)* — `stash`: Avanzado (`push -m` / `save`, `-u`, `show`, `drop`, `clear`)
   - [ ] **Misión 4** *(Clases 42–43)* — Introducción a `rebase` y Actualizando ramas
   - [ ] **Misión 5** *(Clase 44)* — Rebase interactivo: `squash`
@@ -35,13 +35,13 @@ Aplicación de consola en **Python** (`cancionero.py`) convertida en tu laborato
   * Diferenciar en la práctica **`git stash apply`** (restaura los cambios y **conserva** el stash en la lista) vs. **`git stash pop`** (restaura los cambios y **elimina** el stash de la lista).
   * Recuperar un stash específico por su índice (`git stash apply stash@{1}`).
 
-### [ ] Misión 2 — Conflictos y Auto-merge en `stash` *(Clase 40)*
+### [x] Misión 2 — Conflictos y Auto-merge en `stash` *(Clase 40)*
 * **Qué vas a dominar:**
   * **Auto-merge:** Qué ocurre cuando recuperas un stash sobre un archivo que recibió nuevos commits en **otras líneas** (Git fusiona solo sin problemas).
   * **Conflicto al recuperar un stash:** Qué pasa cuando el commit nuevo y tu stash modificaron **la misma línea**.
   * **Detalle clave de examen:** Comprobar que cuando `git stash pop` produce un conflicto, Git **NO borra el stash de `git stash list`** automáticamente (debes resolver las marcas `<<<<<<<`, `=======`, `>>>>>>>` y limpiar el stash con `drop`).
 
-### [ ] Misión 3 — `git stash` Avanzado *(Clase 41)*
+### [x] Misión 3 — `git stash` Avanzado *(Clase 41)*
 * **Qué vas a dominar:**
   * Nombrar tus stashes: `git stash push -m "mensaje"` *(y conocer su equivalente clásico `git stash save "mensaje"` que suele aparecer en cursos/cuestionarios)*.
   * Guardar archivos nuevos (*untracked*) con `git stash -u` (`--include-untracked`) y archivos ignorados con `git stash --all` (`-a`).
