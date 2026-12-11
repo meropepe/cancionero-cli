@@ -15,7 +15,7 @@ Aplicación de consola en **Python** (`cancionero.py`) convertida en tu laborato
 
 - **Base del proyecto:** `cancionero-cli` (`v1.0.0` completada ✅)
 - **Temario activo:** Sección `Git stash` y `Git rebase`
-  - [ ] **Misión 1** *(Clases 38–39)* — Trabajo a medias + `list`, `pop` y `apply`
+  - [x] **Misión 1** *(Clases 38–39)* — Trabajo a medias + `list`, `pop` y `apply`
   - [ ] **Misión 2** *(Clase 40)* — `stash`: Auto-merge y Conflictos
   - [ ] **Misión 3** *(Clase 41)* — `stash`: Avanzado (`push -m` / `save`, `-u`, `show`, `drop`, `clear`)
   - [ ] **Misión 4** *(Clases 42–43)* — Introducción a `rebase` y Actualizando ramas
@@ -28,7 +28,7 @@ Aplicación de consola en **Python** (`cancionero.py`) convertida en tu laborato
 
 ## 🎒 Bloque 1: `git stash` (Clases 38 a 41)
 
-### [ ] Misión 1 — Trabajo a medias: `list`, `pop` y `apply` *(Clases 38–39)*
+### [x] Misión 1 — Trabajo a medias: `list`, `pop` y `apply` *(Clases 38–39)*
 * **Qué vas a dominar:**
   * Guardar cambios sin terminar con `git stash` para dejar el *working tree* limpio.
   * Consultar la pila LIFO (`stash@{0}`, `stash@{1}`...) con `git stash list`.

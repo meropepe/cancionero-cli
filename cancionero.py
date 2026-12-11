@@ -113,7 +113,7 @@ def menu():
     opcion = 0
 
     while opcion != 5:
-        print("\n=== CANCIONERO DIGITAL ===")
+        print("\n=== CANCIONERO PRO ===")
         print("1. Listar canciones")
         print("2. Buscar canción")
         print("3. Agregar canción")
