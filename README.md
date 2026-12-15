@@ -1,97 +1,74 @@
-# 🎵 Cancionero CLI — Dojo Interactivo (`stash` & `rebase`)
+# 🎵 Cancionero CLI — Dojo Interactivo de Git & GitHub
 
-Aplicación de consola en **Python** (`cancionero.py`) convertida en tu laboratorio práctico para dominar al 100 % el temario **Clases 38 a 46 + Cuestionario 4** junto a tu instructor IA (**Antigravity**).
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![Version](https://img.shields.io/badge/Release-v1.1.0-success)
 
----
-
-## 🤝 Dinámica Interactiva (Alumno + Instructor)
-
-1. **Mano de obra propia:** Tú editas `cancionero.py`, actualizas tus casillas `- [x]` aquí y ejecutas cada comando de Git en tu terminal.
-2. **Instructor en vivo:** En cada misión te planteo el caso práctico en `cancionero-cli`, reviso la salida de tu consola y te hago **1 pregunta clave de examen** antes de desbloquear la siguiente misión.
+Aplicación de consola en **Python** (`cancionero.py`) para gestionar un catálogo musical en JSON, y laboratorio práctico para dominar **Git y GitHub** junto a tu instructor IA (**Antigravity**).
 
 ---
 
-## 📊 Tu Progreso por Temario
+## 📊 Tu Historial en el Dojo
 
-- **Base del proyecto:** `cancionero-cli` (`v1.0.0` completada ✅)
-- **Temario activo:** Sección `Git stash` y `Git rebase`
-  - [x] **Misión 1** *(Clases 38–39)* — Trabajo a medias + `list`, `pop` y `apply`
-  - [x] **Misión 2** *(Clase 40)* — `stash`: Auto-merge y Conflictos
-  - [ ] **Misión 3** *(Clase 41)* — `stash`: Avanzado (`push -m` / `save`, `-u`, `show`, `drop`, `clear`)
-  - [ ] **Misión 4** *(Clases 42–43)* — Introducción a `rebase` y Actualizando ramas
-  - [ ] **Misión 5** *(Clase 44)* — Rebase interactivo: `squash`
-  - [ ] **Misión 6** *(Clase 45)* — Rebase interactivo: `reword`
-  - [ ] **Misión 7** *(Clase 46)* — Rebase interactivo: `edit`
-  - [ ] 🏆 **Jefe Final** — Simulacro oficial del **Cuestionario 4: Git stash y rebase**
+- [x] 🌱 **Nivel 1 — Fundamentos Git + App CLI (`v1.0.0`):** `add`, `commit`, `--amend`, `branch`, `switch`, `merge`, `rm`, `tag`
+- [x] 🧬 **Nivel 2 — `git stash` & `git rebase` (Clases 38–46):** Superado con **8/8 (100 %)** ✅
+- [ ] 🌐 **Nivel 3 (Activo) — GitHub, `remote`, `push` & `pull` (Clases 51–62 + Cuestionario 5)**
 
 ---
 
-## 🎒 Bloque 1: `git stash` (Clases 38 a 41)
+## 🌐 Misiones del Nivel 3 (Clases 51 a 62)
 
-### [x] Misión 1 — Trabajo a medias: `list`, `pop` y `apply` *(Clases 38–39)*
+### [ ] Misión 1 — Subir tu repositorio a GitHub y GitHub CLI *(Clases 51–52)*
 * **Qué vas a dominar:**
-  * Guardar cambios sin terminar con `git stash` para dejar el *working tree* limpio.
-  * Consultar la pila LIFO (`stash@{0}`, `stash@{1}`...) con `git stash list`.
-  * Diferenciar en la práctica **`git stash apply`** (restaura los cambios y **conserva** el stash en la lista) vs. **`git stash pop`** (restaura los cambios y **elimina** el stash de la lista).
-  * Recuperar un stash específico por su índice (`git stash apply stash@{1}`).
+  * Crear un repositorio vacío en GitHub *(importante: **sin** marcar README, `.gitignore` ni licencia al crearlo, porque ya los tienes en tu PC)*.
+  * Vincular tu repositorio local con el servidor: `git remote add origin <URL>` y verificarlo con `git remote -v`.
+  * Subir tu rama principal dejándola enlazada (*upstream*): `git push -u origin main`.
+  * Conocer **GitHub CLI (`gh`)**: autenticar (`gh auth login`) y crear/subir repositorios directo desde consola (`gh repo create`).
 
-### [x] Misión 2 — Conflictos y Auto-merge en `stash` *(Clase 40)*
+### [ ] Misión 2 — Tags y Releases Oficiales en GitHub *(Clases 53–54)*
 * **Qué vas a dominar:**
-  * **Auto-merge:** Qué ocurre cuando recuperas un stash sobre un archivo que recibió nuevos commits en **otras líneas** (Git fusiona solo sin problemas).
-  * **Conflicto al recuperar un stash:** Qué pasa cuando el commit nuevo y tu stash modificaron **la misma línea**.
-  * **Detalle clave de examen:** Comprobar que cuando `git stash pop` produce un conflicto, Git **NO borra el stash de `git stash list`** automáticamente (debes resolver las marcas `<<<<<<<`, `=======`, `>>>>>>>` y limpiar el stash con `drop`).
+  * Comprobar que `git push` normal **no** sube los tags locales.
+  * Subir un tag puntual (`git push origin v1.0.0`) o todos juntos (`git push --tags`).
+  * Borrar un tag en GitHub si te equivocaste (`git push origin --delete <tag>`).
+  * Crear un **Release oficial** en GitHub a partir de un tag (`v1.1.0`), con notas de versión y archivos descargables (*assets*).
 
-### [x] Misión 3 — `git stash` Avanzado *(Clase 41)*
+### [ ] Misión 3 — Perfil de GitHub y Escudos Dinámicos con Shields.io *(Clases 55–56)*
 * **Qué vas a dominar:**
-  * Nombrar tus stashes: `git stash push -m "mensaje"` *(y conocer su equivalente clásico `git stash save "mensaje"` que suele aparecer en cursos/cuestionarios)*.
-  * Guardar archivos nuevos (*untracked*) con `git stash -u` (`--include-untracked`) y archivos ignorados con `git stash --all` (`-a`).
-  * Inspeccionar contenido antes de aplicar: `git stash show` (resumen `--stat`) y `git stash show -p` (parche completo).
-  * Limpieza selectiva y total: `git stash drop stash@{0}` y `git stash clear`.
+  * El "secreto" del **Perfil de GitHub**: crear un repositorio público que se llame **exactamente igual que tu nombre de usuario** (`tu-usuario/tu-usuario`) para que su `README.md` sea tu carta de presentación pública.
+  * Crear medallas/escudos dinámicos con **[shields.io](https://shields.io/)** (`https://img.shields.io/badge/Etiqueta-Mensaje-Color?logo=...` o dinámicos de stars/release de tu repo) e insertarlos en este `README.md` y en tu perfil.
+
+### [ ] Misión 4 — `git pull`, Estrategia de Reconciliación y `git clone` *(Clases 57–59)*
+* **Qué vas a dominar:**
+  * Editar un archivo desde la web de GitHub (simulando el commit de un compañero) y descargarlo a tu PC con `git pull`.
+  * Entender el famoso aviso **`Pulling without reconcile strategy`** cuando hay ramas divergentes y sus 3 configuraciones:
+    * `git config pull.rebase false` *(usa **merge** por defecto)*
+    * `git config pull.rebase true` *(usa **rebase** por defecto)*
+    * `git config pull.ff only` *(solo acepta **fast-forward**)*
+  * Clonar un repositorio existente con `git clone <URL>` (y ver cómo configura `origin` automáticamente).
+
+### [ ] Misión 5 — Conflicto de Fast-Forward (FF) + `git pull --rebase` *(Clases 60–61)*
+* **Qué vas a dominar:**
+  * **Causar rechazo de Fast-Forward:** hacer un commit en GitHub web y otro commit distinto en tu PC (en líneas o archivos diferentes). Ver por qué `git push` es rechazado (`fetch first` / `non-fast-forward`).
+  * **Resolverlo limpio con `git pull --rebase`:** descargar el commit de GitHub y colocar tu commit local **encima** en línea recta (evitando el commit extra `Merge branch 'main' of...`), seguido de `git push`.
+
+### [ ] Misión 6 — Tarea Final: Resolver Conflicto Real con `git pull --rebase` *(Clase 62)*
+* **Qué vas a dominar:**
+  * Editar **exactamente la misma línea** en GitHub web y en tu PC.
+  * Ejecutar `git pull --rebase` → salta `CONFLICT`.
+  * Limpiar las marcas `<<<<<<<`, `=======`, `>>>>>>>` en el editor, guardar, ejecutar `git add <archivo>` + `git rebase --continue` *(¡nunca `git commit`!)* y subir la historia recta con `git push`.
+
+### [ ] 🏆 Jefe Final — Simulacro del Cuestionario 5 (`GitHub, remote, push & pull`)
 
 ---
 
-## 🧬 Bloque 2: `git rebase` (Clases 42 a 46)
-
-> ⚠️ **Regla de oro del Rebase (pregunta fija de cuestionario):** `rebase` reescribe commits creando **nuevos hashes**. Úsalo para ordenar tus commits locales o actualizar tu rama privada, pero **nunca** hagas rebase de commits públicos que otros compañeros ya descargaron.
-
-### [ ] Misión 4 — Introducción a `rebase` y Actualizando ramas *(Clases 42–43)*
-* **Qué vas a dominar:**
-  * Entender la diferencia visual entre `merge` (bifurcación + commit de unión) y `rebase` (trasplantar tus commits encima de la punta de otra rama para lograr un **historial lineal**).
-  * Estando en tu rama (`feat/modificar`), traer los últimos commits de `main` con `git rebase main`.
-  * Manejar conflictos durante un rebase con `git add` + `git rebase --continue` (o cancelar todo con `git rebase --abort`).
-  * Volver a `main` y hacer `git merge feat/modificar` logrando un *Fast-forward* limpio.
-
-### [ ] Misión 5 — Rebase Interactivo: `squash` *(Clase 44)*
-* **Qué vas a dominar:**
-  * Abrir el editor interactivo con `git rebase -i HEAD~3` *(nota: en el listado interactivo el commit más antiguo aparece **arriba** y el más reciente **abajo**, al revés que en `git log`)*.
-  * Usar `squash` (`s`) para **unir varios commits pequeños** en uno solo y redactar un mensaje combinado limpio *(y conocer `fixup` / `f`, que une descartando el mensaje secundario)*.
-
-### [ ] Misión 6 — Rebase Interactivo: `reword` *(Clase 45)*
-* **Qué vas a dominar:**
-  * Usar `reword` (`r`) dentro de `git rebase -i HEAD~N` para **cambiar el mensaje de un commit antiguo** sin tocar su código (superando el límite de `git commit --amend`, que solo modifica el último commit).
-
-### [ ] Misión 7 — Rebase Interactivo: `edit` *(Clase 46)*
-* **Qué vas a dominar:**
-  * Usar `edit` (`e`) en `git rebase -i HEAD~N` para **pausar el viaje en el tiempo** justo en un commit pasado.
-  * Modificar el código de ese commit antiguo, aplicar `git add` + `git commit --amend` (o dividirlo en varios commits) y cerrar la cirugía con `git rebase --continue`.
-
----
-
-## 🧠 Cuestionario Final (Simulacro Cuestionario 4)
-
-Al marcar las 7 misiones con `[x]`, desbloqueas un **simulacro con las preguntas trampa clásicas** de `stash` y `rebase` para que vayas directo a sacar **100 %** en el Cuestionario 4 de tu curso.
-
----
-
-## 🛟 Chuleta Rápida de Comandos
+## 🛟 Chuleta Rápida del Nivel 3
 
 | Comando | Qué hace |
 | :--- | :--- |
-| `git stash` / `git stash push -m "msg"` | Guarda trabajo a medias (*tracked*) en `stash@{0}` *(clásico: `git stash save "msg"`)* |
-| `git stash -u` / `git stash --all` | Incluye archivos nuevos *untracked* (`-u`) o incluso ignorados (`--all`) |
-| `git stash list` / `git stash show -p` | Lista la pila de stashes / muestra los cambios exactos dentro del stash |
-| `git stash apply` vs `git stash pop` | `apply` restaura **y conserva** en la lista; `pop` restaura **y borra** (salvo conflicto) |
-| `git stash drop stash@{n}` / `clear` | Borra un stash puntual / borra **todos** los stashes sin confirmación |
-| `git rebase main` | Mueve los commits de tu rama actual encima del último commit de `main` |
-| `git rebase --continue` / `--abort` | Avanza tras resolver conflicto (`git add`) / cancela y revierte el rebase |
-| `git rebase -i HEAD~N` | Abre modo interactivo (`pick`, `squash`, `reword`, `edit`, `drop`) sobre `N` commits |
+| `git remote -v` | Muestra las URLs remotas (`fetch` y `push`) configuradas |
+| `git remote add origin <URL>` | Conecta tu repo local con GitHub bajo el alias `origin` |
+| `git remote set-url origin <URL>` | Corrige la URL de `origin` si te equivocaste al copiarla |
+| `git push -u origin main` | Sube `main` y deja configurado el *upstream* para futuros `git push` |
+| `git push --tags` | Sube todos tus tags locales a GitHub |
+| `git pull` | Trae cambios de GitHub y los integra (`git fetch` + `git merge`) |
+| `git pull --rebase` | Trae cambios de GitHub y pone tus commits locales **encima** (`fetch` + `rebase`) |
+| `git clone <URL>` | Descarga un repositorio completo desde GitHub con `origin` ya listo |
