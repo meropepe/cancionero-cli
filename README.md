@@ -2,6 +2,10 @@
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![Version](https://img.shields.io/badge/Release-v1.1.0-success)
+![Autor](https://img.shields.io/badge/Autor-meropepe-blue?logo=github)
+![Release](https://img.shields.io/github/v/release/meropepe/cancionero-cli)
+![Last Commit](https://img.shields.io/github/last-commit/meropepe/cancionero-cli)
+![Stars](https://img.shields.io/github/stars/meropepe/cancionero-cli?style=social)
 
 Aplicación de consola en **Python** (`cancionero.py`) para gestionar un catálogo musical en JSON, y laboratorio práctico para dominar **Git y GitHub** junto a tu instructor IA (**Antigravity**).
 
@@ -11,7 +15,7 @@ Aplicación de consola en **Python** (`cancionero.py`) para gestionar un catálo
 
 - [x] 🌱 **Nivel 1 — Fundamentos Git + App CLI (`v1.0.0`):** `add`, `commit`, `--amend`, `branch`, `switch`, `merge`, `rm`, `tag`
 - [x] 🧬 **Nivel 2 — `git stash` & `git rebase` (Clases 38–46):** Superado con **8/8 (100 %)** ✅
-- [ ] 🌐 **Nivel 3 (Activo) — GitHub, `remote`, `push` & `pull` (Clases 51–62 + Cuestionario 5)**
+- [x] 🌐 **Nivel 3 (Activo) — GitHub, `remote`, `push` & `pull` (Clases 51–62 + Cuestionario 5)**
 
 ---
 
